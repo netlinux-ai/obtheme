@@ -1,0 +1,5 @@
+obtheme (0.1.0-1netlinux1~resolute1) resolute; urgency=medium
+
+  * Initial release. Local build (post-GHA-sunset manual publish).
+
+ -- NetLinux <graham@netlinux.co.uk>  Sat, 12 Sep 2026 12:00:00 +0100

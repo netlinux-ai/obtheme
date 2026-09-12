@@ -18,3 +18,12 @@ src/obtheme
 *.o
 .deps
 *.bak
+/debian/.debhelper/
+/debian/*.debhelper.log
+/debian/*.substvars
+/debian/debhelper-build-stamp
+/debian/autoreconf.before
+/debian/autoreconf.after
+/debian/files
+/debian/obtheme/
+/debian/tmp/
