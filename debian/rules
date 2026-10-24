@@ -15,8 +15,3 @@ override_dh_installdocs:
 
 override_dh_installchangelogs:
 	dh_installchangelogs
-
-override_dh_shlibdeps:
-	# libobrender and libobt come from the openbox package, which is not
-	# installed on the build machine. openbox (>= 3.6) in Depends covers them.
-	dh_shlibdeps -- --ignore-missing-info
