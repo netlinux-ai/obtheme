@@ -147,13 +147,13 @@ static void set_color_button(GtkColorButton *btn, const gchar *raw)
     if (!gdk_rgba_parse(&rgba, v))
         gdk_rgba_parse(&rgba, "black");
     g_free(v);
-    gtk_color_button_set_rgba(btn, &rgba);
+    gtk_color_chooser_set_rgba(GTK_COLOR_CHOOSER(btn), &rgba);
 }
 
 static gchar *get_color_button_hex(GtkColorButton *btn)
 {
     GdkRGBA rgba;
-    gtk_color_button_get_rgba(btn, &rgba);
+    gtk_color_chooser_get_rgba(GTK_COLOR_CHOOSER(btn), &rgba);
     return g_strdup_printf("#%02x%02x%02x",
                             (gint)(rgba.red * 255),
                             (gint)(rgba.green * 255),
@@ -310,7 +310,7 @@ void on_edit_color_set(GtkColorButton *w, gpointer data)
     if (populating || !cur_spec || !current_doc)
         return;
 
-    gtk_color_button_get_rgba(w, &rgba);
+    gtk_color_chooser_get_rgba(GTK_COLOR_CHOOSER(w), &rgba);
     hex = g_strdup_printf("#%02x%02x%02x",
                            (gint)(rgba.red * 255),
                            (gint)(rgba.green * 255),
@@ -449,7 +449,7 @@ void info_panel_show(const ThemeKeySpec *spec, const gchar *raw_value)
             if (!gdk_rgba_parse(&rgba, v))
                 gdk_rgba_parse(&rgba, "black");
             g_free(v);
-            gtk_color_button_set_rgba(GTK_COLOR_BUTTON(color_btn), &rgba);
+            gtk_color_chooser_set_rgba(GTK_COLOR_CHOOSER(color_btn), &rgba);
             gtk_widget_show(color_btn);
         } else { /* TK_INT */
             const gchar *v = raw_value;
