@@ -1,9 +1,6 @@
 ACLOCAL_AMFLAGS = -I m4
 
-# NOTE: hardcoded to this dev machine's sibling openbox install, matching
-# the same dev-environment convention already used by _pkgconfig/*.pc.
-# Revisit for real packaging.
-themedir = /Data/openbox/_local-install/share/themes
+themedir = $(datadir)/themes
 
 bin_PROGRAMS = src/obtheme
 
