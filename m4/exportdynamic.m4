@@ -13,10 +13,10 @@ AC_DEFUN([CHECK_EXPORT_DYNAMIC],
     *)
       save_ldflags="$LDFLAGS"
       LDFLAGS=-Wl,-export-dynamic
-      AC_TRY_LINK(,,[EXPORT_DYNAMIC_FLAGS="-Wl,-export-dynamic"],
+      AC_LINK_IFELSE([AC_LANG_PROGRAM([],[])],[EXPORT_DYNAMIC_FLAGS="-Wl,-export-dynamic"],
         [
           LDFLAGS=-Wl,-Bexport
-          AC_TRY_LINK(,,[EXPORT_DYNAMIC_FLAGS="- Wl,-Bexport"],
+          AC_LINK_IFELSE([AC_LANG_PROGRAM([],[])],[EXPORT_DYNAMIC_FLAGS="- Wl,-Bexport"],
                       AC_MSG_RESULT(none))
         ]
       )
